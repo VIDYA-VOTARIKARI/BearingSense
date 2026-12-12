@@ -1,0 +1,23 @@
+{
+  "mean": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  "std": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+  "window_size": 4096,
+  "stride": 2048,
+  "sampling_rate": 25600,
+  "num_channels": 7,
+  "channel_names": [
+    "Vibration 1",
+    "Vibration 2",
+    "Vibration 3",
+    "Vibration 4",
+    "Temperature A",
+    "Temperature B",
+    "Motor Current"
+  ],
+  "classes": ["Normal", "BPFI", "BPFO"],
+  "class_map": {
+    "0": "Normal",
+    "1": "BPFI",
+    "2": "BPFO"
+  }
+}

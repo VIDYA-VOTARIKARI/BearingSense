@@ -1,0 +1,82 @@
+{
+    "project": "BearingSense",
+    "model": "Hybrid CNN-Transformer",
+    "checkpoint": "bearing_sense_cnn_transformer_best.pth",
+    "num_classes": 3,
+    "class_mapping": {
+        "0": "Normal",
+        "1": "BPFI",
+        "2": "BPFO"
+    },
+    "sampling_rate_hz": 25600,
+    "window_size": 4096,
+    "stride": 2048,
+    "window_duration_seconds": 0.16,
+    "stride_duration_seconds": 0.08,
+    "channels": [
+        "Vibration 1",
+        "Vibration 2",
+        "Vibration 3",
+        "Vibration 4",
+        "Temperature A",
+        "Temperature B",
+        "Motor Current"
+    ],
+    "num_channels": 7,
+    "signal_processing": {
+        "vibration": {
+            "mean_centering": true,
+            "filter": null
+        },
+        "temperature": {
+            "filter_type": "Butterworth",
+            "order": 4,
+            "cutoff_hz": 5
+        },
+        "motor_current": {
+            "mean_centering": true,
+            "filter": null
+        }
+    },
+    "normalization": {
+        "Vibration 1": {
+            "mean": 0.0,
+            "std": 9.554736
+        },
+        "Vibration 2": {
+            "mean": 0.0,
+            "std": 10.24183
+        },
+        "Vibration 3": {
+            "mean": 0.0,
+            "std": 3.846998
+        },
+        "Vibration 4": {
+            "mean": 0.0,
+            "std": 2.207334
+        },
+        "Temperature A": {
+            "mean": 29.59937,
+            "std": 1.643094
+        },
+        "Temperature B": {
+            "mean": 30.171404,
+            "std": 1.551652
+        },
+        "Motor Current": {
+            "mean": 0.0,
+            "std": 2.500985
+        }
+    },
+    "data_split": {
+        "method": "experiment-level split",
+        "seed": 42,
+        "leakage_prevention": "No experiment appears in more than one split"
+    },
+    "xai": {
+        "method": "Integrated Gradients",
+        "library": "Captum",
+        "steps": 200
+    },
+    "confidence_threshold": 0.7
+}
